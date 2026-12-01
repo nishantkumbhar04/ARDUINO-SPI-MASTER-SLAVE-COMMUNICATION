@@ -15,23 +15,37 @@ generate clock pulses while the Slave returns the prepared echo byte on MISO.
 This is an echo demonstration. The first response byte is ignored; the echo is collected during the second transfer.
 
 Wiring connections
-Connect both Arduino boards as follows:
-|SPI signal	|Master Arduino|	Slave Arduino|
-|MOSI	       |    Pin 11 |     	Pin 11|
-|MISO	        |   Pin 12	 |     Pin 12|
-|SCK	           |  Pin 13	  |    Pin 13|
-|SS / CS	        | Pin 10	  |   Pin 10|
-|GND	             |GND	    |  GND|
+Master Arduino                Slave Arduino
+------------------------------------------------
+Pin 11 (MOSI)  -------------> Pin 11 (MOSI)
 
-Understand the Master code
-Code	                    Meaning
-SPI.begin();	            Initializes SPI as Master
-SPI.beginTransaction(...)	Configures SPI clock speed, bit order and mode
-digitalWrite(10, LOW);	  Selects Slave
-SPI.transfer(sendData);	  Sends data to Slave
-SPI.transfer(0x00);	      Generates clock pulses and receives the Slave's response
-SPI.endTransaction();	    Ends the SPI configuration transaction
-digitalWrite(10, HIGH);	  Deselects Slave
+Pin 12 (MISO)  <------------- Pin 12 (MISO)
+
+Pin 13 (SCK)   -------------> Pin 13 (SCK)
+
+Pin 10 (SS)    -------------> Pin 10 (SS)
+
+GND            ------------- GND
+
+Understand the Slave code
+
+Code Meaning
+
+#include <SPI.h>            Includes SPI definitions
+
+pinMode(10, INPUT);         SS pin configured as input for Slave
+
+SPCR |= (1 << SPE);         Enables SPI peripheral
+
+SPCR |= (1 << SPIE);        Enables SPI interrupt
+
+sei();                      Enables global interrupts
+
+ISR(SPI_STC_vect)           Executes when SPI transfer completes
+
+receivedData = SPDR;        Reads received byte
+
+SPDR = receivedData;        Loads byte for the next transmission
 
 Understand the Slave code
 | Code | Meaning |
