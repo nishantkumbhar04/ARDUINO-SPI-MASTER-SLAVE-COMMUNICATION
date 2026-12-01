@@ -16,12 +16,12 @@ This is an echo demonstration. The first response byte is ignored; the echo is c
 
 Wiring connections
 Connect both Arduino boards as follows:
-SPI signal	Master Arduino	Slave Arduino
-MOSI	           Pin 11      	Pin 11
-MISO	           Pin 12	      Pin 12
-SCK	             Pin 13	      Pin 13
-SS / CS	         Pin 10	      Pin 10
-GND	             GND	        GND
+|SPI signal	|Master Arduino|	Slave Arduino|
+|MOSI	       |    Pin 11 |     	Pin 11|
+|MISO	        |   Pin 12	 |     Pin 12|
+|SCK	           |  Pin 13	  |    Pin 13|
+|SS / CS	        | Pin 10	  |   Pin 10|
+|GND	             |GND	    |  GND|
 
 Understand the Master code
 Code	                    Meaning
